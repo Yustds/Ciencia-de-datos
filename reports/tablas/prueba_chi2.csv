@@ -1,0 +1,17 @@
+variable,categorias,chi2,gl,p_valor,p_bonferroni,v_cramer,pct_celdas_esperadas_<5,significativa_0.05,significativa_bonferroni,categoria_mayor_riesgo,tasa_max_pct,categoria_menor_riesgo,tasa_min_pct,interpretacion_v
+estu_valormatriculauniversidad,8,944.5,7,1.1762379064160375e-199,1.88198065026566e-198,0.3077,0.0,True,True,Entre 1 millón y menos de 2.5 millones,63.17,Más de 7 millones,10.15,Moderada
+inst_caracter_academico,4,736.352,3,2.7497624258447107e-159,4.399619881351537e-158,0.2717,0.0,True,True,TÉCNICA PROFESIONAL,73.32,UNIVERSIDAD,36.79,Débil
+fami_estratovivienda,8,423.906,7,1.7746025094955301e-87,2.8393640151928482e-86,0.2061,0.0,True,True,Sin Estrato,64.71,Estrato 6,19.77,Débil
+fami_educacionmadre,11,403.46,10,1.727117423347166e-80,2.7633878773554657e-79,0.2011,0.0,True,True,Ninguno,64.44,Postgrado,28.21,Débil
+fami_educacionpadre,11,398.339,10,2.124309191957591e-79,3.3988947071321454e-78,0.1998,0.0,True,True,Ninguno,65.56,Postgrado,24.32,Débil
+fami_tieneautomovil,3,210.024,2,2.4769071903093115e-46,3.9630515044948984e-45,0.1451,0.0,True,True,Sin información,67.25,Si,38.7,Débil
+estu_pagomatriculapropio,2,184.379,1,5.3625446134943695e-42,8.580071381590991e-41,0.1361,0.0,True,True,Si,55.35,No,41.69,Débil
+estu_horassemanatrabaja,6,152.31,5,4.303409762109199e-31,6.885455619374718e-30,0.1235,0.0,True,True,Sin información,58.7,No trabaja,33.13,Débil
+fami_tienelavadora,3,149.694,2,3.121378433996665e-33,4.994205494394664e-32,0.1225,0.0,True,True,Sin información,66.92,Si,45.25,Débil
+fami_tienecomputador,3,117.262,2,3.442833302334415e-26,5.508533283735064e-25,0.1084,0.0,True,True,No,67.84,Si,46.34,Débil
+fami_tieneinternet,3,90.042,2,2.803309438703526e-20,4.485295101925642e-19,0.095,0.0,True,True,No,67.01,Si,46.62,Despreciable
+estu_pagomatriculabeca,2,79.792,1,4.159214868021611e-19,6.654743788834577e-18,0.0896,0.0,True,True,No,50.73,Si,40.82,Despreciable
+inst_origen,5,46.853,4,1.636357402508473e-09,2.618171844013557e-08,0.0685,0.0,True,True,NO OFICIAL - CORPORACIÓN,52.23,OFICIAL MUNICIPAL,41.78,Despreciable
+estu_pagomatriculapadres,2,31.857,1,1.6593246673370236e-08,2.654919467739238e-07,0.0567,0.0,True,True,No,50.51,Si,44.83,Despreciable
+estu_genero,2,13.866,1,0.00019629235888756364,0.0031406777422010182,0.0375,0.0,True,True,F,52.01,M,47.04,Despreciable
+estu_pagomatriculacredito,2,7.396,1,0.006537609172834011,0.10460174676534417,0.0274,0.0,True,False,Si,50.09,No,47.04,Despreciable
