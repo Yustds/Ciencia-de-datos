@@ -8,6 +8,8 @@ Predicción del riesgo de bajo desempeño en Saber Pro (Ingeniería de Sistemas,
 pip install -r requirements.txt
 python src/preprocesamiento.py        # Sección C
 python src/analisis_estadistico.py    # Sección D
+python src/modelo.py                  # Sección E
+python src/prescriptivo.py            # Sección F
 ```
 
 ## Sección C - Preprocesamiento (`src/preprocesamiento.py`)
@@ -26,3 +28,17 @@ Salidas en `data/processed/`: `saber_pro_limpio.csv`, `log_limpieza.csv`, perfil
 - Chi-cuadrado + V de Cramér (con corrección de Bonferroni) para las 16 categóricas: `reports/tablas/prueba_chi2.csv`.
 - Edad vs riesgo: normalidad, Levene, t de Welch y U de Mann-Whitney: `reports/tablas/prueba_edad_riesgo.csv`.
 - 5 hallazgos principales: consola y `reports/hallazgos_principales.md`.
+
+## Sección E - Modelo (`src/modelo.py`)
+
+- `obtener_X_y()` (17 predictoras, sin fuga) y VIF antes de modelar; las dummies `Sin información` del bloque de hogar se fusionan en `sin_informacion_hogar` para el Logit.
+- Partición estratificada 80/20, `Pipeline` (`StandardScaler` + `OneHotEncoder(drop='first')` + `LogisticRegression(class_weight='balanced')`).
+- Métricas de prueba, matriz de confusión, ROC/AUC, línea base `DummyClassifier`, validación cruzada estratificada k=5, Train vs Test.
+- Odds Ratios con IC 95% y p-valores (`statsmodels.Logit`): `reports/tablas/odds_ratios.csv`.
+- Modelo guardado en `models/modelo_riesgo_saberpro.joblib`; `predecir(perfil)` para la app.
+
+## Sección F - Prescriptivo (`src/prescriptivo.py`)
+
+- Escenarios contrafactuales (monitoría, préstamo de equipo y conectividad, combinados) para Unipamplona y el total nacional.
+- Sensibilidad del umbral 0,30-0,70 y umbral operativo con recall >= 0,80.
+- Matriz impacto-esfuerzo, KPIs a 1 año, consideraciones éticas y verificación de criterios de éxito.
