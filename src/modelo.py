@@ -63,6 +63,8 @@ DIR_MODELOS = RAIZ / "models"
 RUTA_MODELO = DIR_MODELOS / "modelo_riesgo_saberpro.joblib"
 SEMILLA = 42
 DPI = 300
+UMBRAL_OPERATIVO = 0.40  # elegido en la Sección F (recall >= 0,80 en prueba)
+UMBRAL_ALTO = 0.65
 COLOR_OK, COLOR_RIESGO, COLOR_NEUTRO = "#257de0", "#f47230", "#8c8c8c"
 
 # Categoría de referencia de cada variable (la que se elimina con drop='first').
@@ -326,10 +328,13 @@ def ajustar_logit(X_train: pd.DataFrame, y_train: pd.Series):
 # ---------------------------------------------------------------------------
 # Predicción individual (Sección G - app)
 # ---------------------------------------------------------------------------
-def predecir(perfil: dict, modelo: Pipeline | None = None, umbral: float = 0.5) -> dict:
+def predecir(perfil: dict, modelo: Pipeline | None = None,
+             umbral: float = UMBRAL_OPERATIVO) -> dict:
     """Probabilidad de riesgo para un estudiante.
 
     perfil: diccionario con las 17 predictoras (edad + 16 categóricas).
+    Devuelve la probabilidad, la clase (1 si p >= umbral) y el nivel de alerta:
+    Bajo (p < umbral), Medio (umbral <= p < 0,65) o Alto (p >= 0,65).
     """
     modelo = modelo or joblib.load(RUTA_MODELO)
     faltan = [c for c in PREDICTORAS if c not in perfil]
@@ -338,7 +343,7 @@ def predecir(perfil: dict, modelo: Pipeline | None = None, umbral: float = 0.5) 
     fila = pd.DataFrame([{c: perfil[c] for c in PREDICTORAS}])
     p = float(modelo.predict_proba(fila)[0, 1])
     return {"probabilidad_riesgo": p, "riesgo": int(p >= umbral),
-            "nivel": "Alto" if p >= 0.65 else "Medio" if p >= umbral else "Bajo"}
+            "nivel": "Alto" if p >= max(UMBRAL_ALTO, umbral) else "Medio" if p >= umbral else "Bajo"}
 
 
 # ---------------------------------------------------------------------------

@@ -1,44 +1,98 @@
 # Unipamplona SaberPro Analytics
 
-Predicción del riesgo de bajo desempeño en Saber Pro (Ingeniería de Sistemas, ICFES 2021-2, 2021-3 y 2022-2).
+Sistema de predicción del riesgo de bajo desempeño en Saber Pro y simulación de intervenciones para el
+Programa de Ingeniería de Sistemas de la Universidad de Pamplona, Sede Villa del Rosario.
+
+- **Datos:** ICFES Saber Pro (competencias genéricas), datos.gov.co. Ingeniería de Sistemas presencial,
+  10.018 registros crudos y 9.978 tras la limpieza (65 de la Universidad de Pamplona).
+- **Objetivo:** `riesgo_bajo_desempeno = 1` si el puntaje global (promedio de los 5 módulos) es menor a 150.
+- **Modelo:** regresión logística con 17 predictores previos al examen, sin fuga de información.
+  ROC-AUC 0,743 en prueba, recall 0,842 con umbral 0,40, validación cruzada AUC 0,730 ± 0,005.
+- **Metodología:** CRISP-DM.
+
+## Estructura
+
+```
+ciencia-de-datos/
+├── app.py                          # App web en Streamlit (Sección G)
+├── notebook_proyecto_final.ipynb   # Cuaderno ejecutado, Secciones A a G (listo para Colab)
+├── requirements.txt                # Dependencias con versiones exactas
+├── data/raw/saber_pro_raw.csv      # Dataset oficial ICFES
+├── data/processed/                 # saber_pro_limpio.csv, log_limpieza.csv, perfiles y estadísticas
+├── models/modelo_riesgo_saberpro.joblib
+├── src/
+│   ├── preprocesamiento.py         # Sección C
+│   ├── analisis_estadistico.py     # Sección D
+│   ├── modelo.py                   # Sección E (+ predecir())
+│   └── prescriptivo.py             # Sección F
+├── reports/figures/                # 20 figuras a 300 DPI
+├── reports/tablas/                 # Pruebas, métricas, Odds Ratios, escenarios, KPIs
+├── reports/Documento_Tecnico_APA7.md
+└── reports/Guion_Sustentacion_PPT.md
+```
+
+## Instalación paso a paso
+
+Requiere Python 3.11 a 3.14 (probado con 3.13).
+
+1. Clonar o descomprimir el proyecto y entrar en la carpeta:
+   ```bash
+   cd ciencia-de-datos
+   ```
+2. Crear y activar un entorno virtual:
+   ```bash
+   python -m venv .venv
+   # Windows (PowerShell)
+   .venv\Scripts\Activate.ps1
+   # Linux / macOS
+   source .venv/bin/activate
+   ```
+3. Instalar las dependencias exactas:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## Ejecución
 
+### Pipeline completo (regenera datos, figuras, tablas y modelo)
 ```bash
-pip install -r requirements.txt
 python src/preprocesamiento.py        # Sección C
 python src/analisis_estadistico.py    # Sección D
 python src/modelo.py                  # Sección E
 python src/prescriptivo.py            # Sección F
 ```
+Todos los resultados ya están incluidos en el repositorio, así que este paso es opcional.
 
-## Sección C - Preprocesamiento (`src/preprocesamiento.py`)
+### Aplicación web
+```bash
+streamlit run app.py
+```
+Se abre en http://localhost:8501 con cuatro pestañas: panorama descriptivo, modelo y factores de riesgo,
+diagnóstico individual con `predecir()` y simulador de políticas. Si el modelo guardado no es compatible
+con la versión de scikit-learn instalada, la app lo reentrena automáticamente.
 
-- `perfil_calidad(df)` antes y después de limpiar.
-- Variable objetivo: `puntaje_global` = promedio de los 5 módulos genéricos; `riesgo_bajo_desempeno = 1` si `puntaje_global < 150`.
-- `edad` = año de `PERIODO` - año de nacimiento; dominio 17-70 años; atípicos IQR marcados en `edad_atipico_iqr`.
-- Nulos: filas sin ningún dato de matrícula se eliminan; nulos < 1% se imputan con la moda; nulos >= 1% pasan a la categoría `Sin información`; educación de los padres a `No sabe / No aplica`.
-- Anti-fuga: las columnas `MOD_*` no se exportan. `puntaje_global` se conserva sólo para el EDA y se excluye del modelo con `obtener_X_y()`.
+### Cuaderno
+- **Local:** `jupyter notebook notebook_proyecto_final.ipynb` y luego *Kernel → Restart & Run All*.
+- **Google Colab:** suba el cuaderno, ejecute la primera celda y, cuando lo pida, suba el `.zip` del
+  proyecto. La celda instala `requirements.txt` y deja todo listo para *Entorno de ejecución → Ejecutar todo*.
 
-Salidas en `data/processed/`: `saber_pro_limpio.csv`, `log_limpieza.csv`, perfiles de calidad, estadística descriptiva y frecuencias.
+### Uso de `predecir()` desde Python
+```python
+import sys; sys.path.insert(0, "src")
+from modelo import predecir
+predecir({"edad": 23, "estu_genero": "M", "fami_estratovivienda": "Estrato 1", ...})  # 17 variables
+# {'probabilidad_riesgo': 0.59, 'riesgo': 1, 'nivel': 'Medio'}
+```
 
-## Sección D - Análisis estadístico (`src/analisis_estadistico.py`)
+## Resumen de cada sección
 
-- 15 figuras (univariadas, bivariadas y multivariadas) en `reports/figures/` a 300 DPI.
-- Chi-cuadrado + V de Cramér (con corrección de Bonferroni) para las 16 categóricas: `reports/tablas/prueba_chi2.csv`.
-- Edad vs riesgo: normalidad, Levene, t de Welch y U de Mann-Whitney: `reports/tablas/prueba_edad_riesgo.csv`.
-- 5 hallazgos principales: consola y `reports/hallazgos_principales.md`.
-
-## Sección E - Modelo (`src/modelo.py`)
-
-- `obtener_X_y()` (17 predictoras, sin fuga) y VIF antes de modelar; las dummies `Sin información` del bloque de hogar se fusionan en `sin_informacion_hogar` para el Logit.
-- Partición estratificada 80/20, `Pipeline` (`StandardScaler` + `OneHotEncoder(drop='first')` + `LogisticRegression(class_weight='balanced')`).
-- Métricas de prueba, matriz de confusión, ROC/AUC, línea base `DummyClassifier`, validación cruzada estratificada k=5, Train vs Test.
-- Odds Ratios con IC 95% y p-valores (`statsmodels.Logit`): `reports/tablas/odds_ratios.csv`.
-- Modelo guardado en `models/modelo_riesgo_saberpro.joblib`; `predecir(perfil)` para la app.
-
-## Sección F - Prescriptivo (`src/prescriptivo.py`)
-
-- Escenarios contrafactuales (monitoría, préstamo de equipo y conectividad, combinados) para Unipamplona y el total nacional.
-- Sensibilidad del umbral 0,30-0,70 y umbral operativo con recall >= 0,80.
-- Matriz impacto-esfuerzo, KPIs a 1 año, consideraciones éticas y verificación de criterios de éxito.
+- **C · Preprocesamiento:** `perfil_calidad()` antes y después; `edad` con dominio 17-70 años y atípicos
+  IQR marcados; nulos: filas sin datos de matrícula eliminadas, < 1 % imputados con la moda y ≥ 1 % como
+  `Sin información`; anti-fuga: sin columnas `MOD_*`. Log en `data/processed/log_limpieza.csv`.
+- **D · Análisis estadístico:** 15 figuras, χ² con V de Cramér y Bonferroni, t de Welch y U de
+  Mann-Whitney para la edad, 5 hallazgos en `reports/hallazgos_principales.md`.
+- **E · Modelo:** VIF, `Pipeline` con `ColumnTransformer` y `LogisticRegression(class_weight='balanced')`,
+  línea base, validación cruzada k=5, Odds Ratios con `statsmodels`, sobreajuste y limitaciones.
+- **F · Prescriptivo:** escenarios contrafactuales, sensibilidad del umbral 0,30-0,70, matriz
+  impacto-esfuerzo, KPIs, ética y criterios de éxito (ROC-AUC ≥ 0,72 y recall ≥ 0,70: ambos se cumplen).
+- **G · Proyecto funcional:** `predecir()` y `app.py`.
