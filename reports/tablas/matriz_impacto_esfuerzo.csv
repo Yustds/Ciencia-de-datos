@@ -1,0 +1,7 @@
+intervencion,variable,impacto_estimado,impacto,esfuerzo,cuadrante,prioridad
+Ajustar umbral de alerta temprana,umbral,recall 0.68 -> 0.84,Alto,Bajo,Victoria rápida,1
+Préstamo de portátiles + plan de datos,"fami_tienecomputador, fami_tieneinternet",-5.6 pp en intervenidos,Medio,Medio,Victoria rápida,2
+Tutorías focalizadas a estudiantes con alerta,probabilidad del modelo,Atiende a la población en riesgo,Alto,Medio,Proyecto estratégico,3
+Monitoría de dedicación completa (sustituye el empleo),estu_horassemanatrabaja,-3.0 pp en intervenidos,Medio,Alto,Proyecto estratégico,4
+Paquete combinado (monitoría completa + equipo),trabajo + tecnología,-4.5 pp en intervenidos,Alto,Alto,Proyecto estratégico,5
+Monitoría parcial (>30 h -> <10 h),estu_horassemanatrabaja,+5.2 pp (E3: -0.0 pp),Bajo,Alto,Evitar / replantear,6
