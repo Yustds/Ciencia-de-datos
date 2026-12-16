@@ -237,12 +237,13 @@ La implementación se organizó en módulos reutilizables (`src/preprocesamiento
 | Entidad | Instituto Colombiano para la Evaluación de la Educación (ICFES) |
 | Conjunto | Resultados Saber Pro, competencias genéricas |
 | Repositorio | Portal de Datos Abiertos de Colombia (datos.gov.co) |
-| Licencia | Datos abiertos del Gobierno de Colombia: uso libre citando al ICFES como fuente |
+| Licencia | Licencia Abierta de Datos Públicos de Colombia (uso libre con atribución al ICFES como fuente) |
 | Fecha de descarga | Diciembre de 2026 |
 | Filtros | Núcleo *Ingeniería de Sistemas, Telemática y Afines*; metodología presencial; periodos 2021-2, 2021-3 y 2022-2 |
 | Archivo | `data/raw/saber_pro_raw.csv` (10.018 filas × 57 columnas) |
 
-El archivo crudo se versiona en el repositorio y todas las rutas del código son relativas a su raíz, de
+Los datos se publican bajo la Licencia Abierta de Datos Públicos de Colombia, que permite su uso,
+reutilización y redistribución citando al ICFES como fuente. El archivo crudo se versiona en el repositorio y todas las rutas del código son relativas a su raíz, de
 modo que cualquier persona puede reproducir el análisis con `pip install -r requirements.txt` y la
 ejecución de los cuatro scripts o del cuaderno.
 
@@ -407,71 +408,157 @@ Todas las figuras se generaron con `src/analisis_estadistico.py` y se guardaron 
 
 ### 5.1 Análisis univariado
 
-**Figura 1.** *Distribución de la variable objetivo* (`01_univ_distribucion_objetivo.png`). El 52,1 %
+**Figura 1**
+
+*Distribución de la variable objetivo*
+
+![Figura 1. Distribución de la variable objetivo](figures/01_univ_distribucion_objetivo.png)
+
+El 52,1 %
 (5.199) de los estudiantes obtiene un desempeño satisfactorio y el 47,9 % (4.779) está en riesgo. Las
 clases están casi balanceadas (razón 1,09 : 1), por lo que no se necesita sobremuestreo; basta con
 `class_weight = 'balanced'`.
 
-**Figura 2.** *Distribución del puntaje global* (`02_univ_hist_puntaje_global.png`). La distribución es
+**Figura 2**
+
+*Distribución del puntaje global*
+
+![Figura 2. Distribución del puntaje global](figures/02_univ_hist_puntaje_global.png)
+
+La distribución es
 unimodal y simétrica, con media de 151,1 puntos, muy próxima al umbral de 150. Esto implica que una
 fracción considerable de estudiantes se ubica cerca del límite entre clases.
 
-**Figura 3.** *Distribución de la edad* (`03_univ_edad_hist_boxplot.png`). La edad se concentra entre 22
+**Figura 3**
+
+*Distribución de la edad*
+
+![Figura 3. Distribución de la edad](figures/03_univ_edad_hist_boxplot.png)
+
+La edad se concentra entre 22
 y 27 años, con media de 25,3 y mediana de 24. El boxplot muestra los 668 valores atípicos por encima de
 34,5 años, conservados por ser válidos.
 
-**Figura 4.** *Frecuencias de variables socioeconómicas* (`04_univ_frecuencias_categoricas.png`). El
+**Figura 4**
+
+*Frecuencias de variables socioeconómicas*
+
+![Figura 4. Frecuencias de variables socioeconómicas](figures/04_univ_frecuencias_categoricas.png)
+
+El
 85,5 % pertenece a los estratos 1 a 3; el 47,2 % trabaja más de 30 horas semanales; el 82,8 % son
 hombres; y el 92,3 % tiene computador en el hogar.
 
 ### 5.2 Análisis bivariado
 
-**Figura 5.** *Tasa de riesgo por condiciones socioeconómicas y laborales*
-(`05_biv_riesgo_socioeconomico.png`). El riesgo baja de forma casi monótona con el estrato: 61,0 % en
+**Figura 5**
+
+*Tasa de riesgo por condiciones socioeconómicas y laborales*
+
+![Figura 5. Tasa de riesgo por condiciones socioeconómicas y laborales](figures/05_biv_riesgo_socioeconomico.png)
+
+El riesgo baja de forma casi monótona con el estrato: 61,0 % en
 estrato 1, 52,8 % en estrato 2, 43,6 % en estrato 3, 26,8 % en estrato 4 y 19,8 % en estrato 6. Quienes
 no trabajan tienen un riesgo de 33,1 %, frente a valores entre 48,9 % y 53,8 % para cualquier nivel de
 trabajo. El riesgo también disminuye con la educación de los padres: del 65,6 % cuando el padre no tiene
 educación al 24,3 % cuando tiene posgrado.
 
-**Figura 6.** *Tasa de riesgo por acceso tecnológico, bienes y financiación*
-(`06_biv_riesgo_tecnologia_matricula.png`). Sin computador, el riesgo es de 67,8 % frente a 46,3 % con
+**Figura 6**
+
+*Tasa de riesgo por acceso tecnológico, bienes y financiación*
+
+![Figura 6. Tasa de riesgo por acceso tecnológico, bienes y financiación](figures/06_biv_riesgo_tecnologia_matricula.png)
+
+Sin computador, el riesgo es de 67,8 % frente a 46,3 % con
 computador; sin internet, 67,0 % frente a 46,6 %. Por valor de matrícula, el riesgo máximo aparece entre
 1 y 2,5 millones (63,2 %) y el mínimo en matrículas de más de 7 millones (10,1 %).
 
-**Figura 7.** *Tasa de riesgo por género y tipo de institución* (`07_biv_riesgo_institucional.png`). Las
+**Figura 7**
+
+*Tasa de riesgo por género y tipo de institución*
+
+![Figura 7. Tasa de riesgo por género y tipo de institución](figures/07_biv_riesgo_institucional.png)
+
+Las
 instituciones técnicas profesionales tienen un riesgo de 73,3 %, frente a 36,8 % en las universidades. Las
 diferencias por género son pequeñas (52,0 % en mujeres y 47,0 % en hombres).
 
-**Figura 8.** *Edad según la clase de riesgo* (`08_biv_edad_vs_riesgo.png`). Los estudiantes en riesgo
+**Figura 8**
+
+*Edad según la clase de riesgo*
+
+![Figura 8. Edad según la clase de riesgo](figures/08_biv_edad_vs_riesgo.png)
+
+Los estudiantes en riesgo
 son algo mayores (mediana de 24 frente a 23 años) y tienen una distribución más dispersa.
 
-**Figura 9.** *Puntaje global por estrato* (`09_biv_puntaje_por_estrato.png`). La mediana del puntaje
+**Figura 9**
+
+*Puntaje global por estrato*
+
+![Figura 9. Puntaje global por estrato](figures/09_biv_puntaje_por_estrato.png)
+
+La mediana del puntaje
 pasa de 141,9 puntos en estrato 1 y 148,0 en estrato 2 a 154,2 en estrato 3, y llega a 181,6 en estrato 6;
 es decir, supera el umbral de 150 a partir del estrato 3.
 
-**Figura 10.** *Universidad de Pamplona frente al resto del país* (`10_biv_unipamplona_vs_pais.png`). Los
+**Figura 10**
+
+*Universidad de Pamplona frente al resto del país*
+
+![Figura 10. Universidad de Pamplona frente al resto del país](figures/10_biv_unipamplona_vs_pais.png)
+
+Los
 65 estudiantes de Unipamplona tienen una tasa de riesgo de 50,8 % y un puntaje promedio de 147,0, frente a
 47,9 % y 151,1 en el resto del país.
 
 ### 5.3 Análisis multivariado
 
-**Figura 11.** *Tasa de riesgo por estrato y horas de trabajo* (`11_multi_heatmap_estrato_horas.png`).
+**Figura 11**
+
+*Tasa de riesgo por estrato y horas de trabajo*
+
+![Figura 11. Tasa de riesgo por estrato y horas de trabajo](figures/11_multi_heatmap_estrato_horas.png)
+
 La interacción muestra que el estrato domina: en estrato 1 el riesgo supera el 54 % en cualquier nivel de
 trabajo y llega al 66,2 % entre quienes trabajan de 11 a 20 horas; en estrato 4 baja al 12,7 % entre
 quienes no trabajan.
 
-**Figura 12.** *Matriz de V de Cramér* (`12_multi_matriz_cramer_v.png`). Las asociaciones más altas entre
+**Figura 12**
+
+*Matriz de V de Cramér*
+
+![Figura 12. Matriz de V de Cramér](figures/12_multi_matriz_cramer_v.png)
+
+Las asociaciones más altas entre
 predictores se dan entre estrato, internet, computador, lavadora y automóvil (V entre 0,46 y 0,71). Esto
 anticipa la multicolinealidad tratada en la sección 6.2.
 
-**Figura 13.** *Correlación de Spearman* (`13_multi_correlacion_spearman.png`). Con las variables
+**Figura 13**
+
+*Correlación de Spearman*
+
+![Figura 13. Correlación de Spearman](figures/13_multi_correlacion_spearman.png)
+
+Con las variables
 ordinales codificadas, el estrato, la educación de los padres y el valor de la matrícula se correlacionan
 positivamente entre sí y negativamente con el riesgo.
 
-**Figura 14.** *Fuerza de asociación de cada predictor con el riesgo* (`14_multi_ranking_asociacion.png`).
+**Figura 14**
+
+*Fuerza de asociación de cada predictor con el riesgo*
+
+![Figura 14. Fuerza de asociación de cada predictor con el riesgo](figures/14_multi_ranking_asociacion.png)
+
 Ordena las 16 variables por su V de Cramér y distingue las significativas tras Bonferroni.
 
-**Figura 15.** *Edad por horas de trabajo y clase de riesgo* (`15_multi_edad_horas_riesgo.png`). La edad
+**Figura 15**
+
+*Edad por horas de trabajo y clase de riesgo*
+
+![Figura 15. Edad por horas de trabajo y clase de riesgo](figures/15_multi_edad_horas_riesgo.png)
+
+La edad
 aumenta con las horas de trabajo, y en cada nivel de trabajo los estudiantes en riesgo tienden a ser
 mayores. Esto sugiere que edad y trabajo comparten información, lo que el modelo multivariado separa.
 
@@ -606,10 +693,23 @@ dirección del programa entienda y confíe en las alertas.
 
 La línea base siempre predice la clase mayoritaria ("Satisfactorio"): logra un accuracy de 0,521 pero no
 detecta a ningún estudiante en riesgo. El modelo la supera en 0,153 de accuracy, 0,666 de F1 y 0,243 de
-AUC. La matriz de confusión en prueba (Figura 16, `16_modelo_matriz_confusion.png`) tiene 688 verdaderos
+AUC. La matriz de confusión en prueba (Figura 16) tiene 688 verdaderos
 negativos, 352 falsos positivos, 303 falsos negativos y 653 verdaderos positivos, con una especificidad de
-0,662 y una sensibilidad de 0,683. La curva ROC (Figura 17, `17_modelo_curva_roc.png`) queda claramente
+0,662 y una sensibilidad de 0,683. La curva ROC (Figura 17) queda claramente
 por encima de la diagonal de la línea base en todo el rango.
+
+**Figura 16**
+
+*Matriz de confusión en el conjunto de prueba (umbral 0,50)*
+
+![Figura 16. Matriz de confusión en el conjunto de prueba (umbral 0,50)](figures/16_modelo_matriz_confusion.png)
+
+**Figura 17**
+
+*Curva ROC del modelo y de la línea base*
+
+![Figura 17. Curva ROC del modelo y de la línea base](figures/17_modelo_curva_roc.png)
+
 
 **Tabla 13**
 
@@ -667,8 +767,15 @@ verosimilitud p = 7,99 × 10⁻²⁷²), con un pseudo R² de McFadden de 0,134 
 | Matrícula de más de 7 millones | 0,20 | [0,14; 0,29] | < 0,001 |
 
 *Nota.* Un OR mayor que 1 multiplica las odds de riesgo frente a la categoría de referencia, manteniendo
-constantes las demás variables. La Figura 18 (`18_modelo_odds_ratios.png`) muestra los 20 de mayor
+constantes las demás variables. La Figura 18 muestra los 20 de mayor
 efecto con sus intervalos.
+
+**Figura 18**
+
+*Odds Ratios significativos con intervalos de confianza del 95 %*
+
+![Figura 18. Odds Ratios significativos con intervalos de confianza del 95 %](figures/18_modelo_odds_ratios.png)
+
 
 **Interpretación.** Estudiar en una institución técnica profesional multiplica por 2,31 las odds de riesgo
 frente a una universidad; pagar una matrícula de más de 7 millones las reduce en un 80 %; y el estrato 4 las
@@ -743,7 +850,14 @@ respondieron esas preguntas.
 *Nota.* El perfil base usa la moda de cada variable entre los estudiantes de Unipamplona y la mediana de
 edad, fijando las condiciones de trabajo y tecnología del escenario.
 
-La Figura 19 (`19_prescriptivo_escenarios.png`) resume la Tabla 15. Tres conclusiones se desprenden:
+La Figura 19 resume la Tabla 15. Tres conclusiones se desprenden:
+
+**Figura 19**
+
+*Escenarios contrafactuales para los estudiantes de Unipamplona*
+
+![Figura 19. Escenarios contrafactuales para los estudiantes de Unipamplona](figures/19_prescriptivo_escenarios.png)
+
 
 1. **El préstamo de equipo y conectividad es la intervención individual más efectiva.** Para el
    estudiante típico de la sede reduce el riesgo de 59,1 % a 46,9 %.
@@ -779,8 +893,14 @@ necesitaba (falso positivo).
 Se eligió como umbral operativo **0,40**, el más alto que mantiene un recall de al menos 0,80 (meta
 operativa más exigente que el criterio de éxito de 0,70). Frente a 0,50, el recall sube de 0,683 a 0,842 y
 los falsos negativos bajan de 303 a 151, a cambio de que la precision pase de 0,650 a 0,601. El F1 se
-mantiene prácticamente en su máximo (0,702 frente a 0,704 con 0,35). La Figura 20
-(`20_prescriptivo_sensibilidad_umbral.png`) muestra el cruce entre precision y recall.
+mantiene prácticamente en su máximo (0,702 frente a 0,704 con 0,35). La Figura 20 muestra el cruce entre precision y recall.
+
+**Figura 20**
+
+*Sensibilidad del umbral de decisión en el conjunto de prueba*
+
+![Figura 20. Sensibilidad del umbral de decisión en el conjunto de prueba](figures/20_prescriptivo_sensibilidad_umbral.png)
+
 
 ### 7.3 Matriz impacto-esfuerzo y KPIs
 
@@ -906,7 +1026,8 @@ Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Scien
 90-95. https://doi.org/10.1109/MCSE.2007.55
 
 Instituto Colombiano para la Evaluación de la Educación. (2023). *Resultados Saber Pro* [Conjunto de
-datos]. Portal de Datos Abiertos de Colombia. https://www.datos.gov.co
+datos; Licencia Abierta de Datos Públicos de Colombia]. Portal de Datos Abiertos de Colombia.
+https://www.datos.gov.co
 
 James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An introduction to statistical learning with
 applications in R* (2.ª ed.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
