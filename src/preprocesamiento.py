@@ -243,6 +243,50 @@ def frecuencias_categoricas(df: pd.DataFrame, columnas: list[str],
         ["variable", "categoria", "frecuencia", "porcentaje", "tasa_riesgo_pct"]]
 
 
+DESCRIPCIONES = {
+    "edad": ("Numérica continua", "Edad al presentar la prueba: año de PERIODO - año de ESTU_FECHANACIMIENTO", "PERIODO, ESTU_FECHANACIMIENTO"),
+    "estu_genero": ("Categórica nominal", "Género del estudiante", "ESTU_GENERO"),
+    "fami_estratovivienda": ("Categórica ordinal", "Estrato socioeconómico de la vivienda", "FAMI_ESTRATOVIVIENDA"),
+    "estu_horassemanatrabaja": ("Categórica ordinal", "Horas semanales que trabaja el estudiante", "ESTU_HORASSEMANATRABAJA"),
+    "fami_tienecomputador": ("Categórica binaria", "El hogar tiene computador", "FAMI_TIENECOMPUTADOR"),
+    "fami_tieneinternet": ("Categórica binaria", "El hogar tiene servicio de internet", "FAMI_TIENEINTERNET"),
+    "fami_tienelavadora": ("Categórica binaria", "El hogar tiene lavadora (proxy de nivel socioeconómico)", "FAMI_TIENELAVADORA"),
+    "fami_tieneautomovil": ("Categórica binaria", "La familia tiene automóvil (proxy de nivel socioeconómico)", "FAMI_TIENEAUTOMOVIL"),
+    "fami_educacionpadre": ("Categórica ordinal", "Máximo nivel educativo del padre", "FAMI_EDUCACIONPADRE"),
+    "fami_educacionmadre": ("Categórica ordinal", "Máximo nivel educativo de la madre", "FAMI_EDUCACIONMADRE"),
+    "estu_valormatriculauniversidad": ("Categórica ordinal", "Rango del valor de la matrícula semestral", "ESTU_VALORMATRICULAUNIVERSIDAD"),
+    "estu_pagomatriculabeca": ("Categórica binaria", "Paga la matrícula con beca", "ESTU_PAGOMATRICULABECA"),
+    "estu_pagomatriculacredito": ("Categórica binaria", "Paga la matrícula con crédito", "ESTU_PAGOMATRICULACREDITO"),
+    "estu_pagomatriculapadres": ("Categórica binaria", "Los padres pagan la matrícula", "ESTU_PAGOMATRICULAPADRES"),
+    "estu_pagomatriculapropio": ("Categórica binaria", "Paga la matrícula con recursos propios", "ESTU_PAGOMATRICULAPROPIO"),
+    "inst_origen": ("Categórica nominal", "Naturaleza jurídica de la institución (oficial / no oficial)", "INST_ORIGEN"),
+    "inst_caracter_academico": ("Categórica nominal", "Carácter académico de la institución", "INST_CARACTER_ACADEMICO"),
+    OBJETIVO: ("Binaria (objetivo)", "1 si puntaje_global < 150; 0 si >= 150. puntaje_global = promedio de los 5 módulos genéricos", "MOD_*_PUNT (5 módulos)"),
+}
+
+
+def diccionario_datos(df: pd.DataFrame, df_raw: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Diccionario de datos de las 17 predictoras y la variable objetivo."""
+    filas = []
+    for col, (tipo, desc, origen) in DESCRIPCIONES.items():
+        s = df[col]
+        if col == "edad":
+            valores = f"{int(s.min())} a {int(s.max())} años (media {s.mean():.1f})"
+        elif col == OBJETIVO:
+            valores = f"0 = Satisfactorio ({(s == 0).mean() * 100:.1f}%), 1 = Riesgo ({(s == 1).mean() * 100:.1f}%)"
+        else:
+            vc = s.value_counts()
+            valores = f"{len(vc)} categorías: " + "; ".join(vc.index[:6]) + ("; ..." if len(vc) > 6 else "")
+        nulos = ""
+        if df_raw is not None:
+            fuente = origen.split(",")[0].strip()
+            if fuente in df_raw.columns:
+                nulos = int(df_raw[fuente].isna().sum())
+        filas.append({"variable": col, "columna_origen": origen, "tipo": tipo,
+                      "descripcion": desc, "valores": valores, "nulos_originales": nulos})
+    return pd.DataFrame(filas)
+
+
 def obtener_X_y(df: pd.DataFrame):
     """Devuelve (X, y) para el modelo SIN columnas con fuga de información."""
     fuga = [c for c in COLUMNAS_FUGA if c in df.columns]

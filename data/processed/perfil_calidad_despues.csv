@@ -1,26 +1,26 @@
 columna,tipo,no_nulos,nulos,pct_nulos,valores_unicos,moda,ejemplo
-estu_consecutivo,str,9978,0,0.0,9978,EK202120061887,EK202120088259
+estu_consecutivo,object,9978,0,0.0,9978,EK202120061887,EK202120088259
 periodo,int64,9978,0,0.0,2,20212,20212
-inst_nombre_institucion,str,9978,0,0.0,153,FUNDACION DE EDUCACION SUPERIOR SAN JOSE -FESSANJOSE-BOGOTÁ D.C.,FUNDACION UNIVERSITARIA DE POPAYAN-POPAYAN
-estu_depto_reside,str,9978,0,0.0,30,BOGOTÁ,CAUCA
+inst_nombre_institucion,object,9978,0,0.0,153,FUNDACION DE EDUCACION SUPERIOR SAN JOSE -FESSANJOSE-BOGOTÁ D.C.,FUNDACION UNIVERSITARIA DE POPAYAN-POPAYAN
+estu_depto_reside,object,9978,0,0.0,30,BOGOTÁ,CAUCA
 es_unipamplona,int64,9978,0,0.0,2,0,0
 edad,int64,9978,0,0.0,41,22,30
-estu_genero,str,9978,0,0.0,2,M,F
-fami_estratovivienda,str,9978,0,0.0,8,Estrato 2,Estrato 2
-estu_horassemanatrabaja,str,9978,0,0.0,6,Más de 30 horas,Entre 21 y 30 horas
-fami_tienecomputador,str,9978,0,0.0,3,Si,Si
-fami_tieneinternet,str,9978,0,0.0,3,Si,Si
-fami_tienelavadora,str,9978,0,0.0,3,Si,No
-fami_tieneautomovil,str,9978,0,0.0,3,No,No
-fami_educacionpadre,str,9978,0,0.0,11,Secundaria (Bachillerato) completa,Secundaria (Bachillerato) completa
-fami_educacionmadre,str,9978,0,0.0,11,Secundaria (Bachillerato) completa,Primaria completa
-estu_valormatriculauniversidad,str,9978,0,0.0,8,Entre 2.5 millones y menos de 4 millones,Entre 1 millón y menos de 2.5 millones
-estu_pagomatriculabeca,str,9978,0,0.0,2,No,No
-estu_pagomatriculacredito,str,9978,0,0.0,2,No,Si
-estu_pagomatriculapadres,str,9978,0,0.0,2,No,No
-estu_pagomatriculapropio,str,9978,0,0.0,2,No,Si
-inst_origen,str,9978,0,0.0,5,NO OFICIAL - FUNDACIÓN,NO OFICIAL - FUNDACIÓN
-inst_caracter_academico,str,9978,0,0.0,4,UNIVERSIDAD,INSTITUCIÓN UNIVERSITARIA
+estu_genero,object,9978,0,0.0,2,M,F
+fami_estratovivienda,object,9978,0,0.0,8,Estrato 2,Estrato 2
+estu_horassemanatrabaja,object,9978,0,0.0,6,Más de 30 horas,Entre 21 y 30 horas
+fami_tienecomputador,object,9978,0,0.0,3,Si,Si
+fami_tieneinternet,object,9978,0,0.0,3,Si,Si
+fami_tienelavadora,object,9978,0,0.0,3,Si,No
+fami_tieneautomovil,object,9978,0,0.0,3,No,No
+fami_educacionpadre,object,9978,0,0.0,11,Secundaria (Bachillerato) completa,Secundaria (Bachillerato) completa
+fami_educacionmadre,object,9978,0,0.0,11,Secundaria (Bachillerato) completa,Primaria completa
+estu_valormatriculauniversidad,object,9978,0,0.0,8,Entre 2.5 millones y menos de 4 millones,Entre 1 millón y menos de 2.5 millones
+estu_pagomatriculabeca,object,9978,0,0.0,2,No,No
+estu_pagomatriculacredito,object,9978,0,0.0,2,No,Si
+estu_pagomatriculapadres,object,9978,0,0.0,2,No,No
+estu_pagomatriculapropio,object,9978,0,0.0,2,No,Si
+inst_origen,object,9978,0,0.0,5,NO OFICIAL - FUNDACIÓN,NO OFICIAL - FUNDACIÓN
+inst_caracter_academico,object,9978,0,0.0,4,UNIVERSIDAD,INSTITUCIÓN UNIVERSITARIA
 edad_atipico_iqr,int64,9978,0,0.0,2,0,0
 puntaje_global,float64,9978,0,0.0,776,162.4,120.4
 riesgo_bajo_desempeno,int64,9978,0,0.0,2,0,1

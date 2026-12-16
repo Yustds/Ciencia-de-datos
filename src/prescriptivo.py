@@ -53,12 +53,14 @@ DIR_TABLAS = RAIZ / "reports" / "tablas"
 DPI = 300
 COLOR_OK, COLOR_RIESGO, COLOR_NEUTRO, COLOR_3 = "#257de0", "#f47230", "#8c8c8c", "#00b894"
 UMBRALES = np.round(np.arange(0.30, 0.7001, 0.05), 2)
-RECALL_MINIMO = 0.80  # prioridad institucional: no dejar sin apoyo a estudiantes en riesgo
+# Meta operativa más exigente que el criterio de éxito (0,70) para elegir el umbral:
+# prioridad institucional de no dejar sin apoyo a estudiantes en riesgo.
+RECALL_MINIMO = 0.80
 
-# Criterios de éxito definidos en la Sección A (ajústelos si su documento usa otras metas)
+# Criterios de éxito definidos en la Sección A
 CRITERIOS_EXITO = {
-    "auc_minimo": 0.70,
-    "recall_minimo_umbral_operativo": RECALL_MINIMO,
+    "auc_minimo": 0.72,
+    "recall_minimo": 0.70,
     "brecha_max_train_test_auc": 0.05,
     "escenarios_minimos": 3,
 }
@@ -392,7 +394,7 @@ def main() -> None:
          "meta_1_anio": "+5 puntos", "fuente": "Resultados ICFES"},
         {"kpi": "AUC del modelo recalibrado con el nuevo periodo",
          "linea_base": f"{pd.read_csv(DIR_TABLAS / 'metricas_modelo.csv', index_col=0).loc['Modelo - Test', 'roc_auc']:.3f}",
-         "meta_1_anio": ">= 0,70", "fuente": "Reentrenamiento anual"},
+         "meta_1_anio": ">= 0,72", "fuente": "Reentrenamiento anual"},
     ])
     kpis.to_csv(DIR_TABLAS / "kpis_intervencion.csv", index=False, encoding="utf-8")
     with pd.option_context("display.width", 200, "display.max_colwidth", 60):
@@ -440,8 +442,9 @@ def main() -> None:
          f"AUC {auc_test:.3f} vs {base['roc_auc']:.3f}"),
         (f"Sin sobreajuste (|brecha AUC| < {CRITERIOS_EXITO['brecha_max_train_test_auc']:.2f})",
          abs(brecha) < CRITERIOS_EXITO["brecha_max_train_test_auc"], f"brecha = {brecha:+.4f}"),
-        (f"Recall >= {RECALL_MINIMO:.2f} con el umbral operativo",
-         fila_u["recall"] >= RECALL_MINIMO, f"recall = {fila_u['recall']:.3f} (umbral {umbral:.2f})"),
+        (f"Recall >= {CRITERIOS_EXITO['recall_minimo']:.2f} con el umbral operativo",
+         fila_u["recall"] >= CRITERIOS_EXITO["recall_minimo"],
+         f"recall = {fila_u['recall']:.3f} (umbral {umbral:.2f})"),
         ("Modelo interpretable (Odds Ratios con IC 95% y p-valor)",
          (DIR_TABLAS / "odds_ratios.csv").exists(), "reports/tablas/odds_ratios.csv"),
         (f">= {CRITERIOS_EXITO['escenarios_minimos']} escenarios contrafactuales simulados",

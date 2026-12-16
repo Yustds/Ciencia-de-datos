@@ -4,4 +4,4 @@ Recall de la alerta temprana en el periodo siguiente,"0.68 (umbral 0,50)",>= 0.8
 Cobertura de tutoría en estudiantes con alerta,Sin programa focalizado,>= 80% de los alertados,Registro de asistencia a tutorías
 Estudiantes sin computador/internet con equipo asignado,12 estudiantes sin acceso,100% atendidos,Inventario de préstamo de equipos
 Puntaje global promedio de la cohorte,147.0 puntos,+5 puntos,Resultados ICFES
-AUC del modelo recalibrado con el nuevo periodo,0.743,">= 0,70",Reentrenamiento anual
+AUC del modelo recalibrado con el nuevo periodo,0.743,">= 0,72",Reentrenamiento anual

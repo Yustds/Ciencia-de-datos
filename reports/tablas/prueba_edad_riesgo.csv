@@ -3,6 +3,6 @@ Normalidad K-S (Lilliefors aprox.) - Satisfactorio (0),0.22529143119752082,2.411
 Normalidad D'Agostino-Pearson - Satisfactorio (0),2844.7559769325694,0.0,No normal
 Normalidad K-S (Lilliefors aprox.) - Riesgo (1),0.18291544336526266,2.0828046462899652e-140,No normal
 Normalidad D'Agostino-Pearson - Riesgo (1),1616.492412645639,0.0,No normal
-Levene (Brown-Forsythe) igualdad de varianzas,124.29092245837278,1.0747029360491493e-28,Varianzas distintas
-t de Student (Welch) - diferencia de medias,18.142010657033865,2.500790849052572e-72,Rechaza H0; medias 26.30 vs 24.45 años; d de Cohen = 0.366
+Levene (Brown-Forsythe) igualdad de varianzas,124.29092245837278,1.0747029360457097e-28,Varianzas distintas
+t de Student (Welch) - diferencia de medias,18.142010657033865,2.500790849052561e-72,Rechaza H0; medias 26.30 vs 24.45 años; d de Cohen = 0.366
 U de Mann-Whitney - diferencia de distribuciones,15711183.0,1.8628893996940656e-117,Rechaza H0; medianas 24 vs 23 años; r biserial = 0.265
