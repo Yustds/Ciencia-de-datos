@@ -35,7 +35,10 @@ ciencia-de-datos/
 └── scripts/
     ├── generar_documento_pdf.py    # Markdown -> PDF APA 7 (WeasyPrint)
     ├── generar_presentacion.py     # Guion -> PowerPoint de 12 diapositivas (python-pptx)
-    └── empaquetar_entrega.py       # Crea ProyectoFinal_Sepulveda.zip
+    ├── empaquetar_entrega.py       # Crea ProyectoFinal_Sepulveda.zip
+    ├── generar_guia_sustentacion.py  # Guía oral de la sustentación (Word)
+    ├── generar_manual_proyecto.py    # Manual del proyecto y de la app (Word)
+    └── word_utils.py               # Utilidades comunes de python-docx
 ```
 
 ## Instalación paso a paso
@@ -85,10 +88,12 @@ con la versión de scikit-learn instalada, la app lo reentrena automáticamente.
 
 ### Entregables (PDF, PowerPoint y ZIP) sin Word
 ```bash
-pip install markdown==3.11.4 weasyprint==70.0 python-pptx==1.0.2
+pip install markdown==3.11.4 weasyprint==70.0 python-pptx==1.0.2 python-docx==1.2.0
 python scripts/generar_documento_pdf.py   # reports/Documento_Tecnico_APA7.pdf (verifica 15-25 páginas)
 python scripts/generar_presentacion.py    # reports/Sustentacion_SaberPro_Unipamplona.pptx
 python scripts/empaquetar_entrega.py      # ProyectoFinal_Sepulveda.zip en la raíz
+python scripts/generar_guia_sustentacion.py  # Guia_Sustentacion_Oral_Diapositivas.docx
+python scripts/generar_manual_proyecto.py    # Manual_Completo_Proyecto_y_Pagina_Web.docx
 ```
 En Windows, WeasyPrint necesita las bibliotecas de GTK/Pango
 ([instrucciones](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows)); el PDF y el

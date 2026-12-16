@@ -50,12 +50,16 @@ h4 { font-size: 11.5pt; font-style: italic; margin: 0.8em 0 0.3em 0; }
 h2#referencias, h2.anexo { page-break-before: always; break-before: page; }
 ul, ol { margin: 0.2em 0 0.5em 1.2em; padding-left: 0.6em; }
 li { margin-bottom: 0.15em; }
-code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+code { font-family: "Liberation Mono", "Courier New", monospace; font-size: 9.5pt; }
+sup, sub { font-size: 70%; line-height: 0; }
 /* Índices con número de página */
 .indice ul { list-style: none; margin-left: 0; padding-left: 0; }
 .indice ul ul { padding-left: 1.2em; }
 .indice li { line-height: 1.22; margin: 0; font-size: 10.5pt; }
 .indice a { color: #000; text-decoration: none; }
+.indice li.cap { font-weight: bold; margin-top: 0.15em; }
+.indice li.sub { padding-left: 1.2em; }
+.indice li.sub a::after { font-weight: normal; }
 .indice a::after { content: leader('.') target-counter(attr(href), page); }
 /* Tablas APA: solo líneas horizontales */
 .tabla-titulo { page-break-after: avoid; break-after: avoid; margin-bottom: 0; }
@@ -88,6 +92,12 @@ def slug(texto: str) -> str:
 def preparar_markdown(md: str) -> str:
     # La portada usa HTML con Markdown dentro: md_in_html necesita markdown="1"
     md = md.replace('<div align="center">', '<div class="portada" markdown="1">', 1)
+    # Índice: "- 1. Introducción" se interpretaría como una lista numerada anidada (todas en "1.")
+    md = re.sub(r"^- (\d+)\. ", r"- \1\\. ", md, flags=re.M)
+    # Notación científica y subíndices con <sup>/<sub> reales: se ven y se copian bien en cualquier lector
+    sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789−")
+    md = re.sub(r"10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: f"10<sup>{m.group(1).translate(sup)}</sup>", md)
+    md = md.replace("H₀", "H<sub>0</sub>").replace("H₁", "H<sub>1</sub>")
     return md
 
 
@@ -127,7 +137,8 @@ def postprocesar_html(html: str) -> str:
 
     def enlace_contenido(t):
         s = slug(t)
-        return f'<li><a href="#{s}">{t}</a>' if s in ids else f"<li>{t}"
+        clase = ' class="sub"' if re.match(r"\d+\.\d+ ", t) else ' class="cap"'
+        return f'<li{clase}><a href="#{s}">{t}</a>' if s in ids else f"<li{clase}>{t}"
 
     def enlace_tabla(t):
         n = re.match(r"Tabla (\d+)", t)
