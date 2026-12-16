@@ -5,6 +5,8 @@ Programa de Ingeniería de Sistemas de la Universidad de Pamplona, Sede Villa de
 
 - **Datos:** ICFES Saber Pro (competencias genéricas), datos.gov.co. Ingeniería de Sistemas presencial,
   10.018 registros crudos y 9.978 tras la limpieza (65 de la Universidad de Pamplona).
+- **Licencia de los datos:** Licencia Abierta de Datos Públicos de Colombia (https://www.datos.gov.co).
+  Fuente: Instituto Colombiano para la Evaluación de la Educación (ICFES).
 - **Objetivo:** `riesgo_bajo_desempeno = 1` si el puntaje global (promedio de los 5 módulos) es menor a 150.
 - **Modelo:** regresión logística con 17 predictores previos al examen, sin fuga de información.
   ROC-AUC 0,743 en prueba, recall 0,842 con umbral 0,40, validación cruzada AUC 0,730 ± 0,005.
@@ -27,8 +29,13 @@ ciencia-de-datos/
 │   └── prescriptivo.py             # Sección F
 ├── reports/figures/                # 20 figuras a 300 DPI
 ├── reports/tablas/                 # Pruebas, métricas, Odds Ratios, escenarios, KPIs
-├── reports/Documento_Tecnico_APA7.md
-└── reports/Guion_Sustentacion_PPT.md
+├── reports/Documento_Tecnico_APA7.md / .pdf      # Documento técnico APA 7 (fuente y PDF)
+├── reports/Guion_Sustentacion_PPT.md
+├── reports/Sustentacion_SaberPro_Unipamplona.pptx
+└── scripts/
+    ├── generar_documento_pdf.py    # Markdown -> PDF APA 7 (WeasyPrint)
+    ├── generar_presentacion.py     # Guion -> PowerPoint de 12 diapositivas (python-pptx)
+    └── empaquetar_entrega.py       # Crea ProyectoFinal_Sepulveda.zip
 ```
 
 ## Instalación paso a paso
@@ -75,6 +82,17 @@ con la versión de scikit-learn instalada, la app lo reentrena automáticamente.
 - **Local:** `jupyter notebook notebook_proyecto_final.ipynb` y luego *Kernel → Restart & Run All*.
 - **Google Colab:** suba el cuaderno, ejecute la primera celda y, cuando lo pida, suba el `.zip` del
   proyecto. La celda instala `requirements.txt` y deja todo listo para *Entorno de ejecución → Ejecutar todo*.
+
+### Entregables (PDF, PowerPoint y ZIP) sin Word
+```bash
+pip install markdown==3.11.4 weasyprint==70.0 python-pptx==1.0.2
+python scripts/generar_documento_pdf.py   # reports/Documento_Tecnico_APA7.pdf (verifica 15-25 páginas)
+python scripts/generar_presentacion.py    # reports/Sustentacion_SaberPro_Unipamplona.pptx
+python scripts/empaquetar_entrega.py      # ProyectoFinal_Sepulveda.zip en la raíz
+```
+En Windows, WeasyPrint necesita las bibliotecas de GTK/Pango
+([instrucciones](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows)); el PDF y el
+PowerPoint ya generados vienen incluidos, así que este paso solo hace falta si se edita el Markdown o el guion.
 
 ### Uso de `predecir()` desde Python
 ```python
