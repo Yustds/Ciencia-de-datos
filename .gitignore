@@ -8,3 +8,7 @@ venv/
 
 # Entrega empaquetada (se genera con scripts/empaquetar_entrega.py)
 ProyectoFinal_Sepulveda.zip
+
+# Guías personales de estudio (se generan con scripts/generar_guia_sustentacion.py y generar_manual_proyecto.py)
+Guia_Sustentacion_Oral_Diapositivas.docx
+Manual_Completo_Proyecto_y_Pagina_Web.docx

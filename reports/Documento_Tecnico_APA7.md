@@ -334,8 +334,8 @@ estaban completos, lo que permitió construir la variable objetivo sin imputar.
 4. **Anti-fuga de información.** Se descartaron las siete columnas `MOD_*`, que son el propio examen. El
    puntaje global se conserva en el archivo limpio solo para el análisis exploratorio, y la función
    `obtener_X_y()` lo excluye antes de modelar.
-5. **Nombres y categorías.** Los nombres se normalizaron a `snake_case`. El código `0` de horas de
-   trabajo se recodificó como "No trabaja" (1.344 registros) y las categorías "No sabe" y "No Aplica" de
+5. **Nombres y categorías.** Los nombres se normalizaron a `snake_case`. En las horas de
+   trabajo, el valor original "0" (cero horas semanales, tal como lo publica el ICFES) se recodificó como "No trabaja" (1.344 registros) y las categorías "No sabe" y "No Aplica" de
    educación de los padres se unificaron.
 6. **Nulos.** Se aplicó una regla explícita según el porcentaje de nulos (Tabla 6).
 

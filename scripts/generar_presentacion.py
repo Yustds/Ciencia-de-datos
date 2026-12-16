@@ -164,8 +164,7 @@ def marco_comun(prs, d: Diapositiva, total: int):
     rect(slide, Inches(0.6), Inches(1.22), Inches(1.4), Inches(0.06), ROJO)
     caja_texto(slide, Inches(0.6), Inches(0.35), Inches(11.4), Inches(0.85), d.titulo, 30,
                AZUL, negrita=True, ancla=MSO_ANCHOR.MIDDLE)
-    caja_texto(slide, Inches(11.9), Inches(0.42), Inches(0.9), Inches(0.4), d.tiempo, 11,
-               GRIS_SUAVE, alinear=PP_ALIGN.RIGHT)
+    # El tiempo de cada diapositiva va solo en las notas del orador, no en pantalla
     rect(slide, 0, Inches(7.05), ANCHO, Inches(0.45), AZUL)
     caja_texto(slide, Inches(0.6), Inches(7.1), Inches(10.5), Inches(0.35), PIE, 11, BLANCO,
                ancla=MSO_ANCHOR.MIDDLE)
